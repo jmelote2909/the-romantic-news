@@ -44,6 +44,7 @@ body {
 /* Contenedor principal mobile-first */
 .app-shell {
   max-width: 520px;
+  min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
   background-color: var(--paper);
@@ -358,12 +359,12 @@ body {
 
 .letter-input {
   width: 28px;
-  height: 32px;
+  height: 34px;
   border: 1.5px solid var(--border);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 16px;
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
@@ -433,14 +434,15 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: 16px;
   padding: 8px 10px;
   border-radius: 0;
+  -webkit-appearance: none;
 }
 
 .news-input {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 16px;
   text-transform: uppercase;
 }
 
