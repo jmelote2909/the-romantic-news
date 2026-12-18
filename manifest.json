@@ -1,0 +1,10 @@
+{
+  "name": "THE ROMANTIC NEWS",
+  "short_name": "Romantic News",
+  "description": "Edición digital interactiva del periódico de aniversario de Helena y Jesús.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#111111",
+  "orientation": "portrait"
+}

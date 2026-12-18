@@ -1,0 +1,627 @@
+:root {
+  --paper: #f6f5f0;
+  --paper-alt: #eceae2;
+  --white: #ffffff;
+  --ink: #111111;
+  --ink-muted: #4a4a4a;
+  --border: #111111;
+  --border-soft: #c7c4ba;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-serif: 'Libre Baskerville', Georgia, serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+  --nav-height: 64px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #dcdad2;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* Contenedor principal mobile-first */
+.app-shell {
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--paper);
+  border-left: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border-soft);
+  padding-bottom: calc(var(--nav-height) + 16px);
+  position: relative;
+}
+
+/* Cabecera / Masthead */
+.masthead {
+  padding: 12px 14px 10px;
+  border-bottom: 3px double var(--border);
+  background-color: var(--paper);
+}
+
+.masthead-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  gap: 6px;
+}
+
+.masthead-edition {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.masthead-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8.8vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin: 8px 0 6px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Ticker en vivo */
+.ticker-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 5px 0;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  overflow: hidden;
+}
+
+.ticker-tag {
+  background: var(--ink);
+  color: var(--white);
+  padding: 2px 6px;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.ticker-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+/* Selector de Año */
+.edition-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.edition-btn {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.edition-btn.active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Barra de descarga PDF */
+.download-strip {
+  display: flex;
+  gap: 6px;
+}
+
+.download-btn,
+.install-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1.5px solid var(--border);
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.download-btn:active,
+.install-btn:active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.install-btn {
+  flex: 0 0 auto;
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Contenido principal */
+.newspaper-main {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tarjetas de noticias */
+.news-card {
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.news-card--lead {
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  padding: 12px;
+}
+
+.news-kicker-box {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.news-headline {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.news-card--lead .news-headline {
+  font-size: 1.55rem;
+}
+
+.news-excerpt {
+  font-size: 0.9rem;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.news-photo-wrap {
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  background: #e9e7df;
+  overflow: hidden;
+  position: relative;
+}
+
+.news-photo {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.photo-placeholder {
+  padding: 26px 14px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.news-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.news-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.btn-outline {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.btn-outline:active,
+.btn-solid {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.btn-solid {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Sección especial (Crucigrama, Clasificados, Tu Noticia, Carta) */
+.section-box {
+  border: 2px solid var(--border);
+  background: var(--white);
+  padding: 14px;
+}
+
+.section-box-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 6px;
+  margin: 0 0 12px;
+}
+
+/* Crucigrama móvil */
+.crossword-clues {
+  font-size: 0.84rem;
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.crossword-clues li {
+  margin-bottom: 6px;
+}
+
+.crossword-row {
+  margin-bottom: 12px;
+}
+
+.crossword-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.letter-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.letter-input {
+  width: 28px;
+  height: 32px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 0;
+  padding: 0;
+}
+
+.letter-input:focus {
+  outline: 2px solid var(--ink);
+  background: var(--white);
+}
+
+.letter-input.correct {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.letter-space {
+  width: 10px;
+}
+
+.crossword-status {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Clasificados */
+.classifieds-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.classified-item {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 10px;
+  font-size: 0.86rem;
+}
+
+.classified-item strong {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.classified-action {
+  margin-top: 8px;
+}
+
+/* Noticia editable ("AQUÍ FALTA UNA NOTICIA... Y LA ESCRIBES TÚ") */
+.editable-news-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.news-input,
+.news-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 0;
+}
+
+.news-input {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.news-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.published-custom-news {
+  border: 1px dashed var(--border);
+  background: var(--paper);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+/* Carta final */
+.letter-card {
+  background: var(--paper-alt);
+  border: 1.5px solid var(--border);
+  padding: 16px;
+}
+
+.letter-header {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.letter-body {
+  font-size: 0.92rem;
+  white-space: pre-line;
+  margin: 0 0 12px;
+}
+
+.letter-signature {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Cintillo inferior del periódico */
+.edition-footer-banner {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 8px 10px;
+  margin: 6px 14px 12px;
+}
+
+/* Barra de navegación inferior móvil */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  height: var(--nav-height);
+  background: var(--ink);
+  color: var(--white);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--ink);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.nav-item {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #b5b5b5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.nav-item.active {
+  color: var(--white);
+  background: #242424;
+  font-weight: 700;
+}
+
+.nav-icon {
+  font-size: 1.05rem;
+  filter: grayscale(100%);
+}
+
+/* Modal lector */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.72);
+}
+
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88dvh;
+  background: var(--paper);
+  border-top: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ink);
+  color: var(--white);
+  padding: 10px 14px;
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.modal-close {
+  appearance: none;
+  background: var(--white);
+  color: var(--ink);
+  border: none;
+  width: 28px;
+  height: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 0.94rem;
+}
+
+.modal-body p {
+  margin: 0 0 12px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 10px 14px;
+  border: 1px solid var(--white);
+  z-index: 150;
+  max-width: 90%;
+  text-align: center;
+}
